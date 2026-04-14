@@ -1,0 +1,142 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial;
+    text-align: center;
+    color: white;
+    background: black;
+}
+
+/* Center text */
+.container {
+    position: relative;
+    z-index: 2;
+    margin-top: 20%;
+}
+
+/* 🎈 BALLOONS CONTAINER */
+.balloons {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* 🎈 BALLOON STYLE */
+.balloon {
+    width: 40px;
+    height: 60px;
+    border-radius: 50%;
+    position: absolute;
+    bottom: -100px;
+    animation: floatRandom linear infinite;
+}
+
+/* 🎈 STRING */
+.balloon::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 30px;
+    background: white;
+    top: 60px;
+    left: 50%;
+}
+
+/* 🎈 MANY RANDOM BALLOONS */
+.balloon:nth-child(1) { left: 5%;  background: red;    animation-duration: 6s; }
+.balloon:nth-child(2) { left: 15%; background: yellow; animation-duration: 8s; }
+.balloon:nth-child(3) { left: 25%; background: blue;   animation-duration: 7s; }
+.balloon:nth-child(4) { left: 35%; background: green;  animation-duration: 9s; }
+.balloon:nth-child(5) { left: 45%; background: pink;   animation-duration: 6s; }
+.balloon:nth-child(6) { left: 55%; background: orange; animation-duration: 8s; }
+.balloon:nth-child(7) { left: 65%; background: cyan;   animation-duration: 7s; }
+.balloon:nth-child(8) { left: 75%; background: purple; animation-duration: 9s; }
+.balloon:nth-child(9) { left: 85%; background: lime;   animation-duration: 6s; }
+.balloon:nth-child(10){ left: 95%; background: white;  animation-duration: 8s; }
+
+/* 🎈 RANDOM FLOATING (SIDE MOVEMENT) */
+@keyframes floatRandom {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 1;
+    }
+    25% {
+        transform: translateY(-25vh) translateX(20px);
+    }
+    50% {
+        transform: translateY(-50vh) translateX(-20px);
+    }
+    75% {
+        transform: translateY(-75vh) translateX(15px);
+    }
+    100% {
+        transform: translateY(-120vh) translateX(-15px);
+        opacity: 0;
+    }
+}
+/* ⚡ FULL SCREEN LASER CONTAINER */
+.lasers {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    z-index: 0;
+}
+
+/* ⚡ LASER BEAM */
+.laser {
+    position: absolute;
+    width: 3px;
+    height: 200vh; /* VERY TALL to cover diagonals */
+    top: -50vh;
+    left: 50%;
+    transform-origin: center;
+    opacity: 0;
+    animation: laserMove 1.5s infinite linear;
+}
+
+/* 🎨 Different lasers */
+.laser:nth-child(1) { background: red;    animation-delay: 0s; }
+.laser:nth-child(2) { background: cyan;   animation-delay: 0.2s; }
+.laser:nth-child(3) { background: lime;   animation-delay: 0.4s; }
+.laser:nth-child(4) { background: yellow; animation-delay: 0.6s; }
+.laser:nth-child(5) { background: magenta;animation-delay: 0.8s; }
+
+/* ⚡ ANIMATION (FULL SCREEN SWEEP) */
+@keyframes laserMove {
+    0% {
+        transform: rotate(0deg) translateX(-50vw);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    50% {
+        transform: rotate(45deg) translateX(0);
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        transform: rotate(90deg) translateX(50vw);
+        opacity: 0;
+    }
+}
+/* 🎂 AGE ANIMATION */
+.age {
+    font-size: 50px;
+    font-weight: bold;
+    color: yellow;
+    animation: pop 1s infinite alternate;
+}
+
+@keyframes pop {
+    from { transform: scale(1); }
+    to { transform: scale(1.3); }
+}

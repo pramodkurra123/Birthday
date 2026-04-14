@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Birthday Surprise 🎁</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🎉 Welcome 🎉</h1>
+    <p>Enter your details</p>
+
+    <input type="text" id="name" placeholder="Enter your name"><br><br>
+    <input type="date" id="dob"><br><br>
+
+    <button onclick="goToPage()">Start Surprise 🎶</button>
+</div>
+
+<script>
+function goToPage() {
+    let name = document.getElementById("name").value;
+    let dob = document.getElementById("dob").value;
+
+    if(name === "" || dob === "") {
+        alert("Please enter all details!");
+    } else {
+        window.location.href = "surprise.html?name=" + name + "&dob=" + dob;
+    }
+}
+</script>
+
+</body>
+</html>
